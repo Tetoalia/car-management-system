@@ -52,10 +52,36 @@ public class CliApplication {
             return;
         }
 
+        // Validate brand and model are not empty
+        String brand = params.get("brand");
+        String model = params.get("model");
+        if (brand == null || brand.trim().isEmpty()) {
+            System.out.println("Error: Brand cannot be empty");
+            return;
+        }
+        if (model == null || model.trim().isEmpty()) {
+            System.out.println("Error: Model cannot be empty");
+            return;
+        }
+
+        // Validate year
+        int year;
+        try {
+            year = Integer.parseInt(params.get("year"));
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Year must be a valid number");
+            return;
+        }
+        
+        if (year < 1900 || year > 2100) {
+            System.out.println("Error: Year must be between 1900 and 2100");
+            return;
+        }
+
         Map<String, Object> requestBody = new HashMap<>();
-        requestBody.put("brand", params.get("brand"));
-        requestBody.put("model", params.get("model"));
-        requestBody.put("year", Integer.parseInt(params.get("year")));
+        requestBody.put("brand", brand);
+        requestBody.put("model", model);
+        requestBody.put("year", year);
 
         String jsonBody = gson.toJson(requestBody);
 
@@ -88,11 +114,58 @@ public class CliApplication {
             return;
         }
 
+        // Validate carId
         String carId = params.get("carId");
+        try {
+            Long.parseLong(carId);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Car ID must be a valid number");
+            return;
+        }
+        
+        // Validate liters
+        double liters;
+        try {
+            liters = Double.parseDouble(params.get("liters"));
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Liters must be a valid number");
+            return;
+        }
+        if (liters <= 0) {
+            System.out.println("Error: Liters must be greater than 0");
+            return;
+        }
+        
+        // Validate price
+        double price;
+        try {
+            price = Double.parseDouble(params.get("price"));
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Price must be a valid number");
+            return;
+        }
+        if (price <= 0) {
+            System.out.println("Error: Price must be greater than 0");
+            return;
+        }
+        
+        // Validate odometer
+        int odometer;
+        try {
+            odometer = Integer.parseInt(params.get("odometer"));
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Odometer must be a valid number");
+            return;
+        }
+        if (odometer <= 0) {
+            System.out.println("Error: Odometer must be greater than 0");
+            return;
+        }
+
         Map<String, Object> requestBody = new HashMap<>();
-        requestBody.put("liters", Double.parseDouble(params.get("liters")));
-        requestBody.put("price", Double.parseDouble(params.get("price")));
-        requestBody.put("odometer", Integer.parseInt(params.get("odometer")));
+        requestBody.put("liters", liters);
+        requestBody.put("price", price);
+        requestBody.put("odometer", odometer);
 
         String jsonBody = gson.toJson(requestBody);
 
@@ -121,7 +194,14 @@ public class CliApplication {
             return;
         }
 
+        // Validate carId
         String carId = params.get("carId");
+        try {
+            Long.parseLong(carId);
+        } catch (NumberFormatException e) {
+            System.out.println("Error: Car ID must be a valid number");
+            return;
+        }
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + "/" + carId + "/fuel/stats"))

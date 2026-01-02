@@ -1,49 +1,30 @@
 # Car Management & Fuel Tracking System
 
-A full-stack car management system with REST API backend and CLI client for tracking vehicles and fuel consumption.
+A car management system with Spring Boot REST API backend and Java CLI client for tracking vehicles and fuel consumption.
 
-## 📋 Project Overview
-
-This system consists of two main components:
-- **Backend Server**: Spring Boot REST API with in-memory storage and manual servlet implementation
-- **CLI Client**: Standalone Java application using HttpClient to interact with the API
-
-## 🏗️ Architecture
-
-car-management-system/
-├── backend/          # Spring Boot REST API
-└── cli-client/       # Java CLI Application
-
-
-## ✅ Features
+## 🎯 Features
 
 ### Backend (Spring Boot)
-- ✅ REST API endpoints for car management
-- ✅ In-memory storage (no database required)
-- ✅ Manual Java Servlet implementation for fuel stats
-- ✅ Fuel consumption statistics calculation
-- ✅ Proper error handling (404, 400 status codes)
+- ✅ REST API with comprehensive input validation
+- ✅ Thread-safe in-memory storage (ConcurrentHashMap, AtomicLong)
+- ✅ Manual Java Servlet implementation for fuel statistics
+- ✅ Standardized error handling (JSON error responses)
+- ✅ Odometer sequence validation
+- ✅ Interactive Swagger/OpenAPI documentation
+- ✅ 24+ unit tests (service & controller layers)
 
 ### CLI Client
-- ✅ Create new cars
-- ✅ Add fuel entries with odometer readings
-- ✅ View fuel statistics (total fuel, cost, average consumption)
-- ✅ Standalone executable using HttpClient
+- ✅ Standalone Java application using HttpClient
+- ✅ Client-side input validation with user-friendly error messages
+- ✅ Commands: create car, add fuel entry, view statistics
 
-## 🔧 Prerequisites
+---
 
-- **Java**: JDK 17 or higher
-- **Maven**: 3.6+ 
-- **Git**: For cloning the repository
+## 🚀 Quick Start
 
-Verify installations:
-```bash
-java -version
-mvn -version
-git --version
-```
-
-## 🚀 Getting Started
+### Prerequisites
+- Java JDK 17+
+- Maven 3.6+
 
 ### 1. Clone the Repository
 
@@ -52,299 +33,145 @@ git clone https://github.com/Tetoalia/car-management-system
 cd car-management-system
 ```
 
-### 2. Running the Backend
-
-Navigate to the backend directory and start the server:
+### 2. Start the Backend
 
 ```bash
 cd backend
-mvn clean install
 mvn spring-boot:run
 ```
 
-The backend will start on **http://localhost:8080**
+Server runs at **http://localhost:8080**
 
-**Verify the server is running:**
-```bash
-curl http://localhost:8080/api/cars
-```
+**Access Swagger UI**: http://localhost:8080/swagger-ui.html
 
-Expected output: `[]`
+### 3. Build the CLI Client
 
-### 3. Running the CLI Client
-
-Open a **NEW terminal window** (keep the backend running) and navigate to the cli-client directory:
+Open a new terminal:
 
 ```bash
 cd cli-client
 mvn clean package
 ```
 
-## 📱 CLI Usage
-
-### Create a Car
+### 4. Use the CLI
 
 ```bash
-java -cp target/cli-client-1.0.0.jar com.carmanagement.cli.CliApplication \
-  create-car --brand Toyota --model Corolla --year 2018
-```
+# Create a car
+java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
+create-car --brand Toyota --model Corolla --year 2018
 
-**Expected Output:**
-```
-Car created successfully!
-Car ID: 1
-Brand: Toyota
-Model: Corolla
-Year: 2018
-```
-
-### Add Fuel Entry
-
-```bash
-java -cp target/cli-client-1.0.0.jar com.carmanagement.cli.CliApplication \
+# Add fuel entry
+java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
   add-fuel --carId 1 --liters 40 --price 52.5 --odometer 45000
-```
 
-**Expected Output:**
-```
-Fuel entry added successfully!
-```
-
-### View Fuel Statistics
-
-```bash
-java -cp target/cli-client-1.0.0.jar com.carmanagement.cli.CliApplication \
+# View statistics
+java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
   fuel-stats --carId 1
 ```
 
-**Expected Output:**
-```
-Fuel Statistics:
-Total fuel: 120.0 L
-Total cost: 155.00
-Average consumption: 6.4 L/100km
-```
+---
 
-## 🌐 API Endpoints
+## 📡 API Endpoints
 
-### REST API Endpoints
+### REST API
 
-| Method | Endpoint | Description | Request Body |
-|--------|----------|-------------|--------------|
-| POST | `/api/cars` | Create a new car | `{"brand": "Toyota", "model": "Corolla", "year": 2018}` |
-| GET | `/api/cars` | List all cars | N/A |
-| POST | `/api/cars/{id}/fuel` | Add fuel entry | `{"liters": 40, "price": 52.5, "odometer": 45000}` |
-| GET | `/api/cars/{id}/fuel/stats` | Get fuel statistics | N/A |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/cars` | Create car |
+| GET | `/api/cars` | List all cars |
+| POST | `/api/cars/{id}/fuel` | Add fuel entry |
+| GET | `/api/cars/{id}/fuel/stats` | Get statistics |
 
-### Servlet Endpoint
+### Manual Servlet
 
-| Method | Endpoint | Description | Query Params |
-|--------|----------|-------------|--------------|
-| GET | `/servlet/fuel-stats` | Get fuel stats (manual servlet) | `?carId={id}` |
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/servlet/fuel-stats?carId={id}` | Get fuel stats (manual servlet) |
 
-## 📚 API Documentation
+### Example Requests
 
-This project includes interactive API documentation using Swagger/OpenAPI.
-
-### Access Swagger UI
-
-Once the backend is running, open your browser and navigate to:
-```
-http://localhost:8080/swagger-ui.html
-```
-
-### Features:
-- **Interactive API Testing**: Try out all endpoints directly from the browser
-- **Request/Response Examples**: See example payloads and responses
-- **Schema Documentation**: Detailed information about all data models
-- **Try It Out**: Execute API calls without using cURL or Postman
-
-### OpenAPI Specification
-
-The raw OpenAPI JSON specification is available at:
-```
-http://localhost:8080/v3/api-docs
-```
-
-You can import this into tools like Postman or Insomnia for API testing.
-
-## 🧪 Testing the API
-
-### Using cURL
-
-**Create a car:**
 ```bash
+# Create a car
 curl -X POST http://localhost:8080/api/cars \
   -H "Content-Type: application/json" \
   -d '{"brand":"Honda","model":"Civic","year":2020}'
-```
 
-**Add fuel entry:**
-```bash
+# Add fuel
 curl -X POST http://localhost:8080/api/cars/1/fuel \
   -H "Content-Type: application/json" \
   -d '{"liters":45,"price":60,"odometer":50000}'
+
+# Get statistics
+curl http://localhost:8080/api/cars/1/fuel/stats
 ```
 
-**Get fuel statistics (REST endpoint):**
-```bash
-curl 'http://localhost:8080/api/cars/1/fuel/stats'
-```
+---
 
-**Get fuel statistics (Servlet endpoint):**
-```bash
-curl 'http://localhost:8080/servlet/fuel-stats?carId=1'
-```
+## 🧪 Testing
 
-## 📊 Example Workflow
-
-Here's a complete example demonstrating the system:
+### Run Unit Tests
 
 ```bash
-# 1. Create a car
-java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
-  create-car --brand BMW --model X5 --year 2022
-
-# Output: Car ID: 1
-
-# 2. Add first fuel entry
-java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
-  add-fuel --carId 1 --liters 50 --price 70 --odometer 10000
-
-# 3. Add second fuel entry
-java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
-  add-fuel --carId 1 --liters 48 --price 67.2 --odometer 10600
-
-# 4. Add third fuel entry
-java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
-  add-fuel --carId 1 --liters 52 --price 72.8 --odometer 11250
-
-# 5. View statistics
-java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
-  fuel-stats --carId 1
-
-# Expected Output:
-# Total fuel: 150.0 L
-# Total cost: 210.00
-# Average consumption: 12.0 L/100km
-```
-## 📚 API Documentation
-
-This project includes interactive API documentation using Swagger/OpenAPI.
-
-### Access Swagger UI
-
-Once the backend is running, open your browser and navigate to:
-```
-http://localhost:8080/swagger-ui.html
+cd backend
+mvn test
 ```
 
-### Features:
-- **Interactive API Testing**: Try out all endpoints directly from the browser
-- **Request/Response Examples**: See example payloads and responses
-- **Schema Documentation**: Detailed information about all data models
-- **Try It Out**: Execute API calls without using cURL or Postman
+**Test Coverage**: 24+ tests covering service and controller layers
 
-### OpenAPI Specification
+### Test Input Validation
 
-The raw OpenAPI JSON specification is available at:
+```bash
+# Invalid year
+curl -X POST http://localhost:8080/api/cars \
+  -H "Content-Type: application/json" \
+  -d '{"brand":"Toyota","model":"Corolla","year":1800}'
+
+# Response: 400 Bad Request
+# {"error":"Year must be between 1900 and 2100","status":400,"timestamp":"..."}
 ```
-http://localhost:8080/v3/api-docs
-```
 
-You can import this into tools like Postman or Insomnia for API testing.
+---
+
 ## 🔍 Implementation Highlights
 
-### 1. In-Memory Storage
-- Uses `HashMap` to store cars with auto-incrementing IDs
-- Each car maintains a list of fuel entries
-- Data persists only during server runtime
+### Thread Safety
+- `ConcurrentHashMap` for car storage
+- `AtomicLong` for thread-safe ID generation
+- Synchronized lists for fuel entries
 
-### 2. Manual Servlet Implementation
-The `FuelStatsServlet` demonstrates:
+### Input Validation
+- Brand/model: not null or empty
+- Year: 1900-2100 range
+- Liters, price, odometer: must be > 0
+- Odometer sequence: new reading must be greater than previous
+
+### Error Handling
+All endpoints return standardized JSON errors:
+```json
+{
+  "error": "Error message",
+  "status": 404,
+  "timestamp": "2026-01-02T14:30:00"
+}
+```
+
+### Fuel Calculation
+```
+Average Consumption (L/100km) = (Total Liters / Distance Traveled) × 100
+Distance = Max Odometer - Min Odometer
+```
+
+### Manual Servlet
+`FuelStatsServlet` demonstrates:
 - Extending `HttpServlet` and overriding `doGet`
 - Manual query parameter parsing
-- Explicit `Content-Type` and status code setting
-- Reuse of the same service layer as REST API
+- Explicit `Content-Type` and status codes
+- Reusing service layer logic
 
-### 3. Fuel Consumption Calculation
-Average consumption is calculated as:
-```
-(Total Liters / Distance Traveled) × 100
-```
-Where distance = (Max Odometer - Min Odometer)
+---
 
-### 4. Error Handling
-- **404 Not Found**: Invalid car ID
-- **400 Bad Request**: Missing or invalid parameters
-- Proper HTTP status codes on all endpoints
-
-## 🛠️ Troubleshooting
-
-### Backend won't start
-- Ensure port 8080 is not in use
-- Check Java version: `java -version` (must be 17+)
-- Verify Maven installation: `mvn -version`
-
-### CLI can't connect to backend
-- Ensure backend is running on http://localhost:8080
-- Check firewall settings
-- Verify backend logs for any errors
-
-### "Car not found" error
-- Use the correct car ID returned when creating a car
-- Remember: in-memory storage clears when backend restarts
-
-## 📁 Project Structure Details
+## 📁 Project Structure
 
 ```
 backend/
-├── src/main/java/com/carmanagement/
-│   ├── BackendApplication.java          # Spring Boot main class
-│   ├── config/
-│   │   └── ServletConfig.java           # Servlet registration
-│   ├── controller/
-│   │   └── CarController.java           # REST endpoints
-│   ├── dto/
-│   │   └── FuelStatsResponse.java       # Response model
-│   ├── model/
-│   │   ├── Car.java                     # Car entity
-│   │   └── FuelEntry.java               # Fuel entry entity
-│   ├── service/
-│   │   └── CarService.java              # Business logic
-│   └── servlet/
-│       └── FuelStatsServlet.java        # Manual servlet (mandatory)
-└── pom.xml
-
-cli-client/
-├── src/main/java/com/carmanagement/cli/
-│   └── CliApplication.java              # CLI main class with HttpClient
-└── pom.xml
-```
-
-## 🎯 Requirements Met
-
-- ✅ Backend with Spring Boot
-- ✅ In-memory storage (Lists/Maps)
-- ✅ All required REST endpoints
-- ✅ Manual Java Servlet with explicit request handling
-- ✅ Servlet reuses service layer
-- ✅ Separate CLI module with HttpClient
-- ✅ All required CLI commands
-- ✅ Proper error handling (404, 400)
-- ✅ Clean code structure and separation of concerns
-
-## 📝 Notes
-
-- Data is stored in-memory and will be lost when the backend stops
-- No authentication or database required (as per requirements)
-- Average consumption requires at least 2 fuel entries to calculate
-- The servlet endpoint (`/servlet/fuel-stats`) demonstrates manual HTTP handling
-
-## 👨‍💻 Author
-
-Alia Teto
-
-## 📄 License
-
-This project is a technical assessment.
+├── src/main/java/co

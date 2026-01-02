@@ -1,5 +1,6 @@
 package com.carmanagement.servlet;
 
+import com.carmanagement.dto.ErrorResponse;
 import com.carmanagement.dto.FuelStatsResponse;
 import com.carmanagement.service.CarService;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -18,15 +19,17 @@ public class FuelStatsServlet extends HttpServlet {
     private CarService carService;
 
     @Override
-    protected void doGet(HttpServletRequest request, HttpServletResponse response) 
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws IOException {
-        
+
         String carIdParam = request.getParameter("carId");
-        
+        ObjectMapper mapper = new ObjectMapper();
+
         if (carIdParam == null || carIdParam.isEmpty()) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             response.setContentType("application/json");
-            response.getWriter().write("{\"error\":\"carId parameter is required\"}");
+            ErrorResponse error = new ErrorResponse("carId parameter is required", HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write(mapper.writeValueAsString(error));
             return;
         }
 
@@ -36,7 +39,8 @@ public class FuelStatsServlet extends HttpServlet {
         } catch (NumberFormatException e) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             response.setContentType("application/json");
-            response.getWriter().write("{\"error\":\"Invalid carId format\"}");
+            ErrorResponse error = new ErrorResponse("Invalid carId format", HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write(mapper.writeValueAsString(error));
             return;
         }
 
@@ -45,14 +49,14 @@ public class FuelStatsServlet extends HttpServlet {
         if (stats == null) {
             response.setStatus(HttpServletResponse.SC_NOT_FOUND);
             response.setContentType("application/json");
-            response.getWriter().write("{\"error\":\"Car not found\"}");
+            ErrorResponse error = new ErrorResponse("Car not found with ID: " + carId,
+                    HttpServletResponse.SC_NOT_FOUND);
+            response.getWriter().write(mapper.writeValueAsString(error));
             return;
         }
 
         response.setStatus(HttpServletResponse.SC_OK);
         response.setContentType("application/json");
-        
-        ObjectMapper mapper = new ObjectMapper();
         String jsonResponse = mapper.writeValueAsString(stats);
         response.getWriter().write(jsonResponse);
     }

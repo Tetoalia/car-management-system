@@ -2,6 +2,7 @@ package com.carmanagement.model;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Schema(description = "Car entity with fuel entries")
@@ -23,7 +24,7 @@ public class Car {
     private List<FuelEntry> fuelEntries;
 
     public Car() {
-        this.fuelEntries = new ArrayList<>();
+        this.fuelEntries = Collections.synchronizedList(new ArrayList<>());
     }
 
     public Car(Long id, String brand, String model, Integer year) {
@@ -31,7 +32,7 @@ public class Car {
         this.brand = brand;
         this.model = model;
         this.year = year;
-        this.fuelEntries = new ArrayList<>();
+        this.fuelEntries = Collections.synchronizedList(new ArrayList<>());
     }
 
     public Long getId() {
