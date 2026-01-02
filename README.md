@@ -48,7 +48,7 @@ git --version
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/Tetoalia/car-management-system
 cd car-management-system
 ```
 
@@ -142,6 +142,32 @@ Average consumption: 6.4 L/100km
 |--------|----------|-------------|--------------|
 | GET | `/servlet/fuel-stats` | Get fuel stats (manual servlet) | `?carId={id}` |
 
+## 📚 API Documentation
+
+This project includes interactive API documentation using Swagger/OpenAPI.
+
+### Access Swagger UI
+
+Once the backend is running, open your browser and navigate to:
+```
+http://localhost:8080/swagger-ui.html
+```
+
+### Features:
+- **Interactive API Testing**: Try out all endpoints directly from the browser
+- **Request/Response Examples**: See example payloads and responses
+- **Schema Documentation**: Detailed information about all data models
+- **Try It Out**: Execute API calls without using cURL or Postman
+
+### OpenAPI Specification
+
+The raw OpenAPI JSON specification is available at:
+```
+http://localhost:8080/v3/api-docs
+```
+
+You can import this into tools like Postman or Insomnia for API testing.
+
 ## 🧪 Testing the API
 
 ### Using cURL
@@ -162,12 +188,12 @@ curl -X POST http://localhost:8080/api/cars/1/fuel \
 
 **Get fuel statistics (REST endpoint):**
 ```bash
-curl http://localhost:8080/api/cars/1/fuel/stats
+curl 'http://localhost:8080/api/cars/1/fuel/stats'
 ```
 
 **Get fuel statistics (Servlet endpoint):**
 ```bash
-curl http://localhost:8080/servlet/fuel-stats?carId=1
+curl 'http://localhost:8080/servlet/fuel-stats?carId=1'
 ```
 
 ## 📊 Example Workflow
@@ -176,25 +202,25 @@ Here's a complete example demonstrating the system:
 
 ```bash
 # 1. Create a car
-java -cp target/cli-client-1.0.0.jar com.carmanagement.cli.CliApplication \
+java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
   create-car --brand BMW --model X5 --year 2022
 
 # Output: Car ID: 1
 
 # 2. Add first fuel entry
-java -cp target/cli-client-1.0.0.jar com.carmanagement.cli.CliApplication \
+java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
   add-fuel --carId 1 --liters 50 --price 70 --odometer 10000
 
 # 3. Add second fuel entry
-java -cp target/cli-client-1.0.0.jar com.carmanagement.cli.CliApplication \
+java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
   add-fuel --carId 1 --liters 48 --price 67.2 --odometer 10600
 
 # 4. Add third fuel entry
-java -cp target/cli-client-1.0.0.jar com.carmanagement.cli.CliApplication \
+java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
   add-fuel --carId 1 --liters 52 --price 72.8 --odometer 11250
 
 # 5. View statistics
-java -cp target/cli-client-1.0.0.jar com.carmanagement.cli.CliApplication \
+java -cp target/cli-client-1.0.0-jar-with-dependencies.jar com.carmanagement.cli.CliApplication \
   fuel-stats --carId 1
 
 # Expected Output:
@@ -202,7 +228,31 @@ java -cp target/cli-client-1.0.0.jar com.carmanagement.cli.CliApplication \
 # Total cost: 210.00
 # Average consumption: 12.0 L/100km
 ```
+## 📚 API Documentation
 
+This project includes interactive API documentation using Swagger/OpenAPI.
+
+### Access Swagger UI
+
+Once the backend is running, open your browser and navigate to:
+```
+http://localhost:8080/swagger-ui.html
+```
+
+### Features:
+- **Interactive API Testing**: Try out all endpoints directly from the browser
+- **Request/Response Examples**: See example payloads and responses
+- **Schema Documentation**: Detailed information about all data models
+- **Try It Out**: Execute API calls without using cURL or Postman
+
+### OpenAPI Specification
+
+The raw OpenAPI JSON specification is available at:
+```
+http://localhost:8080/v3/api-docs
+```
+
+You can import this into tools like Postman or Insomnia for API testing.
 ## 🔍 Implementation Highlights
 
 ### 1. In-Memory Storage

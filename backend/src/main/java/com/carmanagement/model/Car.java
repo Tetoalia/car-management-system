@@ -1,13 +1,25 @@
 package com.carmanagement.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.util.ArrayList;
 import java.util.List;
 
+@Schema(description = "Car entity with fuel entries")
 public class Car {
+    
+    @Schema(description = "Unique identifier of the car", example = "1")
     private Long id;
+    
+    @Schema(description = "Car brand/manufacturer", example = "Toyota", required = true)
     private String brand;
+    
+    @Schema(description = "Car model", example = "Corolla", required = true)
     private String model;
+    
+    @Schema(description = "Manufacturing year", example = "2018", required = true)
     private Integer year;
+    
+    @Schema(description = "List of fuel entries for this car")
     private List<FuelEntry> fuelEntries;
 
     public Car() {
